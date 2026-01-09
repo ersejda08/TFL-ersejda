@@ -2,8 +2,20 @@ package lu.cnfpcfullstackdev.tfl_api.entity;
 
 import java.time.LocalDateTime;
 
-public class TflListing {
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
+@Entity
+public class TflListing {
+    @Id
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
 
     //Data Fields
     private Long id;
@@ -12,7 +24,13 @@ public class TflListing {
     private Integer quantity;
     private LocalDateTime expiryDate;
     private String pickupTime;
+
+    @Enumerated(EnumType.STRING)
     private ListingStatus status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id") 
+    private TflUser business;
 
 
     // Empty constructor (required for JSON serialization)
@@ -85,6 +103,16 @@ public class TflListing {
                 ", title='" + title + '\'' +
                 ", status=" + status +
                 '}';
+    }
+
+
+    public TflUser getBusiness() {
+        return business;
+    }
+
+
+    public void setBusiness(TflUser business) {
+        this.business = business;
     }
     
 }
