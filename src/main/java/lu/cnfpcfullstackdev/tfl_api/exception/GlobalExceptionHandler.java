@@ -57,6 +57,16 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+    @ExceptionHandler(InvalidCredentialsException.class)
+public ResponseEntity<ErrorResponseDTO> handleInvalidCredentials(
+        InvalidCredentialsException ex) {
+    ErrorResponseDTO response = new ErrorResponseDTO(
+        HttpStatus.UNAUTHORIZED.value(),   // 401
+        ex.getMessage()
+    );
+    return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
+}
+   
 
     // Handle DublicateResourceException → 409 Conflict
         @ExceptionHandler(DublicateResourceException.class)
@@ -66,6 +76,8 @@ public class GlobalExceptionHandler {
             HttpStatus.CONFLICT.value(),  // 409
             ex.getMessage()
         );
-        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+
+            // Handle invalid credentials
+     return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
 }
